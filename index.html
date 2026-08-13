@@ -18223,5 +18223,27 @@ function App() {
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
 } catch(e){ showErr(e && e.message ? e.message : String(e)); }
 </script>
+<script>
+/* Auto-resize reporter: tells a host page (e.g. Jimdo) how tall this page is,
+   so an embedding iframe can grow/shrink without an inner scrollbar. */
+(function(){
+  function h(){
+    return Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0,
+      document.documentElement.offsetHeight
+    );
+  }
+  var last = 0;
+  function post(){
+    var v = h();
+    if (v && v !== last){ last = v; try{ parent.postMessage({ gradeAnalysisHeight: v }, "*"); }catch(e){} }
+  }
+  window.addEventListener("load", post);
+  window.addEventListener("resize", post);
+  if (window.ResizeObserver){ try{ new ResizeObserver(post).observe(document.body); }catch(e){} }
+  setInterval(post, 800);
+})();
+</script>
 </body>
 </html>
